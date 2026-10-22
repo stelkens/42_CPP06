@@ -11,6 +11,8 @@ enum	e_type{
 	ERROR,
 	SPACIAL,
 	CHAR,
+	INT,
+	FLOAT,
 	DOUBLE,
 };
 
@@ -18,9 +20,12 @@ struct Data{
 	std::string	input;
 	int			len;
 	char		c;
+	int			i;
+	float		fl;
 	double		db;
+	long		intLong;
 
-	int			charValid;
+	int			charPrintable;
 	//bool		intValid;
 };
 

@@ -2,6 +2,7 @@
 
 #include <string>
 #include <cstdlib>
+#include <limits>
 
 static int	isChar(Data *data){
 	std::string input = data->input;
@@ -11,8 +12,8 @@ static int	isChar(Data *data){
 		return 1;
 	} 
 
-	if (data->len == 3 && (input[0] == '\'' && input[2] == '\'' )
-						|| (input[0] == '\"' && input[2] == '\"')
+	if (data->len == 3 && ((input[0] == '\'' && input[2] == '\'' )
+						|| (input[0] == '\"' && input[2] == '\"'))
 						&& !std::isdigit(static_cast<unsigned char>(input[1]))){
 		data->c = input[1];
 		return 1;
@@ -21,21 +22,31 @@ static int	isChar(Data *data){
 		return 0;
 }
 
-
 e_type	findType(Data *data){
 	std::string input = data->input;
-	data->len = input.length();
-	if(!data->len)
-		return ERROR;
+
+	if(input == "nan" || input == "nanf" || input == "+inf" || input == "+inff" || input == "-inf" || input == "-inff")
+		return SPACIAL;
 
 	char* end;
 	data->db = std::strtod(input.c_str(),&end);
 
-	if(*end == '\0' || (*end == 'f' && *(end + 1) == '\0'))
+	if(*end == '\0'){
+		size_t dot = input.find('.');
+		if (dot == std::string::npos){
+			data->intLong = std::atol(input.c_str());
+			return INT;}
 		return DOUBLE;
+	}
+
+	if(*end == 'f' && *(end + 1) == '\0'){
+		data->fl = std::atof(input.c_str());
+		return FLOAT;
+	}
+
+	data->len = input.length();
 	if(isChar(data))
 		return CHAR;
-	if(input == "nan" || input == "+inf" || input == "+inff" || input == "-inf" || input == "-inff")
-		return SPACIAL;
+	
 	return ERROR;
 }
