@@ -2,7 +2,6 @@
 
 #include <string>
 #include <cstdlib>
-#include <limits>
 
 static int	isChar(Data *data){
 	std::string input = data->input;
@@ -24,8 +23,12 @@ static int	isChar(Data *data){
 
 e_type	findType(Data *data){
 	std::string input = data->input;
+	data->len = input.length();
 
-	if(input == "nan" || input == "nanf" || input == "+inf" || input == "+inff" || input == "-inf" || input == "-inff")
+	if(input == "nan" || input == "nanf" 
+		|| input == "+inf" || input == "+inff" 
+		|| input == "-inf" || input == "-inff")
+		data->spacial = true;
 		return SPACIAL;
 
 	char* end;
@@ -44,8 +47,8 @@ e_type	findType(Data *data){
 		return FLOAT;
 	}
 
-	data->len = input.length();
-	if(isChar(data))
+
+	if(data->len <= 3 && isChar(data))
 		return CHAR;
 	
 	return ERROR;

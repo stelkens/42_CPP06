@@ -1,10 +1,6 @@
 #ifndef SCALARCONVERTER_HPP
 #define SCALARCONVERTER_HPP
 
-#define	POSIBLE		= 0;
-#define IMPOSSIBLE	= 1;
-#define NONDISPLAY	= 2;
-
 #include <string>
 
 enum	e_type{
@@ -25,8 +21,9 @@ struct Data{
 	double		db;
 	long		intLong;
 
-	int			charPrintable;
-	//bool		intValid;
+	int			charStatus;
+	bool		intImpos;
+	bool		spacial;
 };
 
 
@@ -45,5 +42,6 @@ class ScalarConverter
 };
 
 e_type	findType(Data *data);
+void	printSpacial(Data *data);
 
 #endif

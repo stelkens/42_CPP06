@@ -29,7 +29,6 @@ void	ScalarConverter::convert(std::string &input){
 	switch (type){
 	case SPACIAL:
 		std::cout << "Its a Spacial.\n";
-		//printSpacial(data);
 		break;
 	case CHAR:
 		std::cout << "The Char is: " << data.c << "\n";
@@ -51,6 +50,9 @@ void	ScalarConverter::convert(std::string &input){
 
 	default:
 		std::cout << "Error: wrong input.\n";
+		return ;
 		break;
 	}
+	printResult(data);
+
 }
