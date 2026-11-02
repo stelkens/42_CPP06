@@ -26,26 +26,21 @@ void	ScalarConverter::convert(std::string &input){
 	data.input = input;
 
 	e_type type = findType(&data);
+
 	switch (type){
 	case SPACIAL:
-		std::cout << "Its a Spacial.\n";
 		break;
 	case CHAR:
-		std::cout << "The Char is: " << data.c << "\n";
-		//printChar(data);
+		convFromChar(&data);
 		break;
 	case INT:
-		std::cout << "The Int is: " << data.intLong << "\n";
-		//printInt(data);
+		convFromInt(&data);
 		break;
 	case FLOAT:
-		std::cout << "The Float is: " << data.fl << "\n";
-		//printInt(data);
+		convFromFl(&data);
 		break;
-
 	case DOUBLE:
-		std::cout << "The Double is: " << data.db << "\n";
-		//printDouble(data);
+		convFromDb(&data);
 		break;
 
 	default:
@@ -53,6 +48,5 @@ void	ScalarConverter::convert(std::string &input){
 		return ;
 		break;
 	}
-	printResult(data);
-
+	printResult(&data);
 }

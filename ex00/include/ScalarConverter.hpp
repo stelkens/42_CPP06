@@ -22,10 +22,11 @@ struct Data{
 	long		intLong;
 
 	int			charStatus;
+	bool		floatImpos;
+	bool		doubleImpos;
 	bool		intImpos;
 	bool		spacial;
 };
-
 
 class ScalarConverter
 {
@@ -42,6 +43,10 @@ class ScalarConverter
 };
 
 e_type	findType(Data *data);
-void	printSpacial(Data *data);
+void	printResult(Data *data);
+void    convFromChar(Data *data);
+void    convFromInt(Data *data);
+void    convFromFl(Data *data);
+void    convFromDb(Data *data);
 
 #endif

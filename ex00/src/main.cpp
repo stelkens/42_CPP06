@@ -11,7 +11,6 @@ int main (int argc, char **argv){
 	}
 	std::string input = argv[1];
 	ScalarConverter::convert(input);
-	std::cout << DBL_MAX << std::endl;
 
 	return 0;
 }

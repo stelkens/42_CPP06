@@ -5,7 +5,7 @@ NAME = ex00
 SRC = ${addprefix src/, main.cpp\
 						ScalarConverter.cpp\
 						findType.cpp\
-						convert.cpp\
+						convertTypes.cpp\
 						printResult.cpp}
 
 HEADERS =  ${addprefix include/,	ScalarConverter.hpp}
