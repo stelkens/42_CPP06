@@ -77,7 +77,7 @@ void    convFromDb(Data *data){
     else
         data->i = static_cast<int>(target);
 
-    if(target < -FLT_MAX || target > FLT_MAX)
+    if(target < -FLT_MAX || target > FLT_MAX || (data->db != 0 &&  static_cast<float>(target) == 0))
         data->floatImpos = true;
     else
         data->fl = static_cast<float>(target);
