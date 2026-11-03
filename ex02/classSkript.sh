@@ -73,24 +73,22 @@ $CLASS &$CLASS::operator=(const $CLASS &other){
 EOF
 
 ########################################
-# Update Makefile
+#Update Makefile
 ########################################
 
-# SRC
+#SRC
 if ! grep -q "${CLASS}.cpp" Makefile; then
-    sed -i "/utils.cpp\\\\/a\\
-\t\t\t\t\t\t${CLASS}.cpp\\\\
-" Makefile
+    sed -i '/main.cpp\\/a\
+                        '"${CLASS}"'.cpp\\' Makefile
 fi
 
-# HEADERS
-if ! grep -q "${CLASS}.hpp" Makefile; then
-    sed -i "/utils.hpp/a\\
-\t\t\t\t\t\t\t${CLASS}.hpp \\\\
-" Makefile
+
+#HEADERS
+
+if ! grep -q "${CLASS}.hpp" Makefile; then 
+	awk -v class="$CLASS" ' /^HEADERS =/ { sub(/}/, " " class ".hpp}") } { print } ' Makefile > Makefile.tmp && mv Makefile.tmp Makefile 
 fi
 
 echo "Created:"
 echo "  include/${CLASS}.hpp"
 echo "  src/${CLASS}.cpp"
-echo "Updated Makefile."
