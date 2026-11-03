@@ -27,8 +27,8 @@ Pointers and references
 ex00:
 ```bash
 make <input>
-
-<input> examples are: 
+```
+Examples of valid input: 
 - char: a, '@', ...
 - int: 1,-45,...
 - float: -3.4242f, 1e12f, ...
@@ -38,3 +38,4 @@ make <input>
 ex01 and ex02:
 ```bash
 make
+
