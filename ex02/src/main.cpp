@@ -24,30 +24,30 @@ Base*	generate(void){
 
 void	identify(Base *p){
     if(dynamic_cast<A*>(p))
-        std::cout << "Base is from type A\n";
+        std::cout << "Base pointer is from type A\n";
     else if(dynamic_cast<B*>(p))
-        std::cout << "Base is from type B\n";
+        std::cout << "Base pointer is from type B\n";
     else
-        std::cout << "Base is from type C\n";
+        std::cout << "Base pointer is from type C\n";
 }
 
 void	identify(Base &p){
     try{
         A &a = dynamic_cast<A&>(p);
         (void) a;
-        std::cout << "Base is from type A\n";
+        std::cout << "Base reference is from type A\n";
     }
     catch (std::exception &e){}
     try{
         B &b = dynamic_cast<B&>(p);
         (void) b;
-        std::cout << "Base is from type B\n";
+        std::cout << "Base reference is from type B\n";
     }
     catch (std::exception &e){}
     try{
         C &c = dynamic_cast<C&>(p);
         (void) c;
-        std::cout << "Base is from type C\n";
+        std::cout << "Base reference is from type C\n";
     }
     catch (std::exception &e){}
 }
