@@ -49,7 +49,7 @@ void    convFromFl(Data *data){
      data->c = static_cast<char>(target);
 
 
-    if(target < INT_MIN || target > INT_MAX)
+    if((double)target < INT_MIN || (double)target > INT_MAX)
         data->intImpos = true;
     else
         data->i = static_cast<int>(target);
